@@ -1,0 +1,19 @@
+{
+  "name": "ujjwal-interior-workspace",
+  "version": "1.0.0",
+  "description": "Workspace for Ujjwal Interior Premium Full-Stack Website",
+  "main": "server/server.js",
+  "scripts": {
+    "install-all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently \"npm run dev-server\" \"npm run dev-client\"",
+    "dev-server": "npm run dev --prefix server",
+    "dev-client": "npm run dev --prefix client",
+    "build-client": "npm run build --prefix client",
+    "prisma-studio": "npm run studio --prefix server",
+    "prisma-migrate": "npm run migrate --prefix server",
+    "seed": "npm run seed --prefix server"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

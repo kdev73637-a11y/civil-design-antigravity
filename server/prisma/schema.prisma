@@ -1,0 +1,79 @@
+// prisma/schema.prisma
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  category    String   // Residential, Commercial, Modular Kitchen, Office, Architecture
+  images      String   // Comma-separated string of image URLs
+  beforeImage String?  // Optional before photo for Slider
+  afterImage  String?  // Optional after photo for Slider
+  area        String   // e.g. "1200 Sq Ft"
+  timeline    String   // e.g. "45 Days"
+  budgetRange String   // e.g. "₹5L - ₹8L"
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Lead {
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String
+  phone         String
+  projectType   String
+  estimatedCost Float
+  status        String   @default("New") // New, Contacted, Proposal, In Progress, Closed Won, Closed Lost
+  notes         String   @default("")
+  assignedTo    String   @default("Ujjwal Team")
+  createdAt     DateTime @default(now())
+}
+
+model ContactRequest {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String
+  message   String
+  status    String   @default("Unread") // Unread, Replied, Archived
+  createdAt DateTime @default(now())
+}
+
+model Testimonial {
+  id               Int      @id @default(autoincrement())
+  clientName       String
+  companyName      String?
+  review           String
+  rating           Int      @default(5)
+  beforeAfterStory String?
+  videoUrl         String?
+  imageUrl         String?
+  createdAt        DateTime @default(now())
+}
+
+model BlogPost {
+  id         Int      @id @default(autoincrement())
+  title      String
+  excerpt    String
+  content    String
+  coverImage String
+  author     String   @default("Ujjwal Team")
+  createdAt  DateTime @default(now())
+}
